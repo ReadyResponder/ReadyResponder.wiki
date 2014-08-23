@@ -1,0 +1,1 @@
+A channel is a way to contact a person. A Person has many Channels. Channels currently support Single Table Inheritance, with sub-classes of Phone and Email. Having these sub-classes allows us to have independent implementations of the connect method. It also allows different forms and validations. 
