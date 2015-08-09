@@ -15,12 +15,14 @@ Tasks are what needs to be done during an event. Tasks should specify the skills
 ### Assignments
 An Assignment is when a person is given a Task. Obviously, the person being given the assignment should have the skills required. A Task may have a long enough duration that is will need multiple people to fulfill the requirements. 
 
+### Availability
 People should create enough Availability entries to cover the duration of the event. This will usually be one, since events such as road races have only a short duration. However, if it is a multi-day event, such as shelter management, people would certainly need to create multiple Availability records, showing some availability and some unavailability. Note that people should create an entry, even if they are unavailable. People that do not respond after a certain amount of time after a notification will be chastised. People can enter unavailability separate from an event to capture things such as vacations. They are then seen as unavailable for any event that may happen. 
 Availability records have the following attributes: 
 * Status  (Available, Unavailable)
 * Start Time (Captures both Date and Time)
 * End Time (Captures both Date and Time)
 * Person ID (To link this record to the Person)
+* Reason ( A string; usually used to explain unavailability, such as 'vacation' )
 * Comments (For whatever is needed)
 
 ### Timecards
