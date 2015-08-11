@@ -1,4 +1,4 @@
-The key purpose of LIMS is to put the right people in the right place at the right time. 
+The key purpose of LIMS is to place the right people in the right place at the right time. 
 Scheduling is hard.
 
 ### Events 
@@ -15,7 +15,7 @@ Tasks are what needs to be done during an event. Tasks should specify the skills
 * **event_id** This represents the join table to the Events. This would allow a summary
 
 ### Assignments
-An Assignment is when a person is given a Task. Obviously, the person being given the assignment should have the skills required. A Task may have a long enough duration that is will need multiple people to fulfill the requirements.
+An Assignment records which Person is given which Task. Obviously, the person being given the assignment should have the skills required. A Task may have a long enough duration that is will need multiple people to fulfill the requirements.
 * **start_time** Captures both Date and Time
 * **end_time** Captures both Date and Time
 * **task_id** This represents the join table to the Tasks.
