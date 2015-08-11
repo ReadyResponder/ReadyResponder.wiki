@@ -2,7 +2,7 @@ The key purpose of LIMS is to put the right people in the right place at the rig
 Scheduling is hard.
 
 ### Events 
-Some events are pre-scheduled, such as parades and road races. When possible the Event should be created well in advance when possible, so that people are able to plan ahead. If the event is a true emergency, this is not always possible. When the event is reasonably close, perhaps two weeks away, you should begin requesting availability. When creating events you should also create the tasks if possible. (A future version should allow 'template' events, that have the tasks defined, and can be reused year after year.)
+Some events are pre-scheduled, such as parades and road races. An Event should be created well in advance when possible, so that people are able to plan ahead. If the event is a true emergency, this is not always possible. When the event is reasonably close, perhaps two weeks away, you should begin requesting availability. When creating events you should also create the tasks if possible. (A future version should allow 'template' events, that have the tasks defined, and can be reused year after year. Two excellent use cases of this would be Yankee Doodle Weekend or opening a shelter.)
 
 ### Tasks
 Tasks are what needs to be done during an event. Tasks should specify the skills needed to complete the task. Specifying the skills at this time helps to control who is notified. Only people who are qualified to perform at least one of the tasks will be notified, unless this is over-ridden. Currently, tasks can not call for equipment, but this may change in the future.
