@@ -2,8 +2,10 @@ The key purpose of LIMS is to place the right people in the right place at the r
 Scheduling is hard.
 
 ### Events 
+
 Some events are pre-scheduled, such as parades and road races. An Event should be created well in advance when possible, so that people are able to plan ahead. If the event is a true emergency, this is not always possible. When the event is reasonably close, perhaps two weeks away, you should begin requesting availability. When creating events you should also create the tasks if possible. (A future version should allow 'template' events or copying an existing event that have the tasks defined, and can be reused year after year. Two excellent use cases of this would be town events or opening a shelter.)
-location"
+
+location" `<- what is this?`
 
 * **title**
 * **description**
@@ -20,8 +22,11 @@ location"
 * **error_code** An event might have an error if timecards are incomplete
 * **created_at**
 * **updated_at**
+
 ### Tasks
+
 Tasks are what needs to be done during an event. Tasks should specify the skills needed to complete the task. Specifying the skills at this time helps to control who is notified. Only people who are qualified to perform at least one of the tasks will be notified, unless this is over-ridden. Currently, tasks can not call for equipment, but this may change in the future. **Not sure if tasks should only have one assignee, or we could say that one task requires two people.**
+
 * **start_time** Captures both Date and Time
 * **end_time** Captures both Date and Time
 * **subject** A short line describing the Task
@@ -31,15 +36,19 @@ Tasks are what needs to be done during an event. Tasks should specify the skills
 * **event_id** This represents the join table to the Events. This would allow a summary
 
 ### Assignments
+
 An Assignment records which Person is given which Task. Obviously, the person being given the assignment should have the skills required. A Task may have a long enough duration that is will need multiple people to fulfill the requirements.
+
 * **start_time** Captures both Date and Time
 * **end_time** Captures both Date and Time
 * **task_id** This represents the join table to the Tasks.
 * **person_id** To link this record to the Person
 
 ### Availability
+
 People should create enough Availability entries to cover the duration of the event. This will usually be one, since events such as road races have only a short duration. However, if it is a multi-day event, such as shelter management, people would certainly need to create multiple Availability records, showing some availability and some unavailability. Note that people should create an entry, even if they are unavailable. People that do not respond after a certain amount of time after a notification will be chastised. People can enter unavailability separate from an event to capture things such as vacations. They are then seen as unavailable for any event that may happen. 
 Availability records have the following attributes: 
+
 * **status**  (Available, Unavailable)
 * **start_time** Captures both Date and Time
 * **end_time** Captures both Date and Time
@@ -49,8 +58,10 @@ Availability records have the following attributes:
 * **comments** For whatever is needed
 
 ### Timecards
+
 When people actually work, this creates a timecard record. This is a record of time worked. It does not need to be linked to an Assignment or Availability. It should be tied to an Event, so there can be a summary of Hours at the end of the event. It should not be tied to a task, as it is not a one-to-one relation. People might only be available for a portion of a Task, or a Task might be so short that someone could complete two tasks during one period of a Timecard. When an event ends, it will change the UI so that new timecards cannot be created. When an event is locked, a timecard can only be edited or added by a manager. This may be tracked by the authorization code, or could be handled by a "editability" attribute.
 Timecards have the following attributes:
+
 * **person_id** To link this record to the Person
 * **event_id** This represents the join table to the Events. This would allow a summary
 * **start_time** Captures both Date and Time
@@ -58,6 +69,7 @@ Timecards have the following attributes:
 * **comments** For whatever is needed
 
 ### Scans
+
 The Scan model name refers to barcode scans, or other automated data collection around where people are and when. This might include bluetooth sniffing for cell phones, or REST calls from a RaspberryPi.
 
 * **scanner_id** Where did this information come from
