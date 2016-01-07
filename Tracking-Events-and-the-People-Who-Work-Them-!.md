@@ -5,7 +5,7 @@ Scheduling is hard.
 Some events are pre-scheduled, such as parades and road races. An Event should be created well in advance when possible, so that people are able to plan ahead. If the event is a true emergency, this is not always possible. When the event is reasonably close, perhaps two weeks away, you should begin requesting availability. When creating events you should also create the tasks if possible. (A future version should allow 'template' events, that have the tasks defined, and can be reused year after year. Two excellent use cases of this would be Yankee Doodle Weekend or opening a shelter.)
 
 ### Tasks
-Tasks are what needs to be done during an event. Tasks should specify the skills needed to complete the task. Specifying the skills at this time helps to control who is notified. Only people who are qualified to perform at least one of the tasks will be notified, unless this is over-ridden. Currently, tasks can not call for equipment, but this may change in the future.
+Tasks are what needs to be done during an event. Tasks should specify the skills needed to complete the task. Specifying the skills at this time helps to control who is notified. Only people who are qualified to perform at least one of the tasks will be notified, unless this is over-ridden. Currently, tasks can not call for equipment, but this may change in the future. **Not sure if tasks should only have one assignee, or we could say that one task requires two people.**
 * **start_time** Captures both Date and Time
 * **end_time** Captures both Date and Time
 * **subject** A short line describing the Task
@@ -42,7 +42,7 @@ Timecards have the following attributes:
 * **comments** For whatever is needed
 
 ### Scans
-The Scan model name refers to barcode scans, or other automated data collection around where people are and when.
+The Scan model name refers to barcode scans, or other automated data collection around where people are and when. This might include bluetooth sniffing for cell phones, or REST calls from a RaspberryPi.
 
 * **scanner_id** Where did this information come from
 * **scan_time** When did it happen. This could be crucial if scans are buffered
