@@ -40,3 +40,11 @@ Timecards have the following attributes:
 * **start_time** Captures both Date and Time
 * **end_time** Captures both Date and Time
 * **comments** For whatever is needed
+
+### Scans
+The Scan model name refers to barcode scans, or other automated data collection around where people are and when.
+
+* **scanner_id** Where did this information come from
+* **scan_time** When did it happen. This could be crucial if scans are buffered
+* **scan_type** A category, allowing different decoding for different scans
+* **message** This is what was in the barcode
