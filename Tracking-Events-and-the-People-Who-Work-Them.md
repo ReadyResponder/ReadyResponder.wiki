@@ -3,7 +3,23 @@ Scheduling is hard.
 
 ### Events 
 Some events are pre-scheduled, such as parades and road races. An Event should be created well in advance when possible, so that people are able to plan ahead. If the event is a true emergency, this is not always possible. When the event is reasonably close, perhaps two weeks away, you should begin requesting availability. When creating events you should also create the tasks if possible. (A future version should allow 'template' events or copying an existing event that have the tasks defined, and can be reused year after year. Two excellent use cases of this would be town events or opening a shelter.)
+location"
 
+* **title**
+* **description**
+* **start_time**
+* **end_time**
+* **duration**
+* **location**
+* **category**
+* **status**
+* **comments**
+* **id_code** This is used to allow signing in quickly, perhaps via IVR
+* **course_id** If this was a training event, what was the course **subclass ?**
+* **instructor** If this was a training event, who was the instructor
+* **error_code** An event might have an error if timecards are incomplete
+* **created_at**
+* **updated_at**
 ### Tasks
 Tasks are what needs to be done during an event. Tasks should specify the skills needed to complete the task. Specifying the skills at this time helps to control who is notified. Only people who are qualified to perform at least one of the tasks will be notified, unless this is over-ridden. Currently, tasks can not call for equipment, but this may change in the future. **Not sure if tasks should only have one assignee, or we could say that one task requires two people.**
 * **start_time** Captures both Date and Time
