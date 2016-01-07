@@ -45,7 +45,6 @@ An Assignment records which Person is given which Task. Obviously, the person be
 * **person_id** To link this record to the Person
 
 ### Availability
-
 People should create enough Availability entries to cover the duration of the event. This will usually be one, since events such as road races have only a short duration. However, if it is a multi-day event, such as shelter management, people would certainly need to create multiple Availability records, showing some availability and some unavailability. Note that people should create an entry, even if they are unavailable. People that do not respond after a certain amount of time after a notification will be chastised. People can enter unavailability separate from an event to capture things such as vacations. They are then seen as unavailable for any event that may happen. 
 Availability records have the following attributes: 
 
@@ -56,10 +55,17 @@ Availability records have the following attributes:
 * **event_id** This represents the join table to the Events.
 * **reason** A string; usually used to explain unavailability, such as 'vacation'
 * **comments** For whatever is needed
+### Scheduled
+Many people might be available, but we may only need a few at this time. Therefore, from the people who have Availability records, we create Schedule records. This says that we expect them to be there. We may not know what their Assignment is at this time.
+* **status**  (Scheduled, Cancelled)
+* **start_time** Captures both Date and Time
+* **end_time** Captures both Date and Time
+* **person_id** To link this record to the Person
+* **event_id** This represents the join table to the Events.
+* **comments** For whatever is needed
 
 ### Timecards
-
-When people actually work, this creates a timecard record. This is a record of time worked. It does not need to be linked to an Assignment or Availability. It should be tied to an Event, so there can be a summary of Hours at the end of the event. It should not be tied to a task, as it is not a one-to-one relation. People might only be available for a portion of a Task, or a Task might be so short that someone could complete two tasks during one period of a Timecard. When an event ends, it will change the UI so that new timecards cannot be created. When an event is locked, a timecard can only be edited or added by a manager. This may be tracked by the authorization code, or could be handled by a "editability" attribute.
+When people actually work, this creates a timecard record. This is a record of time actually worked. It does not need to be linked to an Assignment or Availability. It should be tied to an Event, so there can be a summary of Hours at the end of the event. It should not be tied to a task, as it is not a one-to-one relation. People might only be available for a portion of a Task, or a Task might be so short that someone could complete two tasks during one period of a Timecard. When an event ends, it will change the UI so that new timecards cannot be created. When an event is locked, a timecard can only be edited or added by a manager. This may be tracked by the authorization code, or could be handled by a "editability" attribute.
 Timecards have the following attributes:
 
 * **person_id** To link this record to the Person
