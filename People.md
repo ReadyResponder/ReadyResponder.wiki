@@ -1,1 +1,0 @@
-People are a core model. People can not login at this time, that is tracked by Users. People are used to store an individuals contact information (through channels), attendance (through timecards), and training (through certifications).
