@@ -5,8 +5,6 @@ Scheduling is hard.
 
 Some events are pre-scheduled, such as parades and road races. An Event should be created well in advance when possible, so that people are able to plan ahead. If the event is a true emergency, this is not always possible. When the event is reasonably close, perhaps two weeks away, you should begin requesting availability. When creating events you should also create the tasks if possible. (A future version should allow 'template' events or copying an existing event that have the tasks defined, and can be reused year after year. Two excellent use cases of this would be town events or opening a shelter.)
 
-location" `<- what is this?`
-
 * **title**
 * **description**
 * **start_time**
@@ -52,12 +50,13 @@ Availability records have the following attributes:
 * **start_time** Captures both Date and Time
 * **end_time** Captures both Date and Time
 * **person_id** To link this record to the Person
-* **event_id** This represents the join table to the Events.
+* **event_id** This represents the join table to the Events. This may be optional, as someone could be generally unavailable, like medical leave
 * **reason** A string; usually used to explain unavailability, such as 'vacation'
 * **comments** For whatever is needed
+
 ### Scheduled
 Many people might be available, but we may only need a few at this time. Therefore, from the people who have Availability records, we create Schedule records. This says that we expect them to be there. We may not know what their Assignment is at this time.
-* **status**  (Scheduled, Cancelled)
+* **status**  (Scheduled, Cancelled, AWOL)
 * **start_time** Captures both Date and Time
 * **end_time** Captures both Date and Time
 * **person_id** To link this record to the Person
