@@ -80,4 +80,4 @@ The Scan model name refers to barcode scans, or other automated data collection 
 * **scanner_id** Where did this information come from
 * **scan_time** When did it happen. This could be crucial if scans are buffered
 * **scan_type** A category, allowing different decoding for different scans
-* **message** This is what was in the barcode
+* **content** This is what was in the barcode
