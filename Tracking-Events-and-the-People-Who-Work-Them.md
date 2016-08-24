@@ -1,4 +1,4 @@
-The key purpose of LIMS is to place the right people in the right place at the right time. 
+The key purpose of Ready Responder is to place the right people in the right place at the right time. 
 Scheduling is hard.
 
 ### Events 
