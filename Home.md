@@ -1,5 +1,5 @@
 ## Current Update:  
-We have a live demo for our client on Monday October 24th!  
+We have a live demo for a client on Monday October 24th!  
 Please consider looking at issues with the 'External Event Demo' milestone.  
 
 ## ReadyResponder
