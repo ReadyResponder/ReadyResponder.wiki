@@ -1,41 +1,38 @@
-Notifications are an attempt to notify volunteers, probably regarding some event.
+Notifications are an attempt to notify volunteers regarding some event.
 
 ## Notifications
     have_many recipients
-    belongs_to event or task or nothing ?
+    belongs_to event ( In later versions, belongs to task or nothing )
     status => Pending, Active, Cancelled, Complete, Expired
     time_to_live => Hours, How long to keep trying to notify non-responders
-    interval => minutes, how frequently to send duplicate messages
+    interval => Minutes, how frequently to send duplicate messages
     iterations_to_escalation => integer, how many texts before voice calls
-    scheduled_start_time
-    start_time
-    author
-    subject => string
-    body => text
-    departments and divisions (serialize or join table ?)
-    groups => Available, Assigned (in the future ?), Unavailable, Unknown
+    scheduled_start_time => DateTime
+    start_time => DateTime
+    belongs to person, as author 
+    subject => string ( This is used for text messages )
+    body => text ( This is ignored for text messages )
+    departments and divisions (serialize or join table ?) ( Future iteration )
+    groups => Available, Unavailable, Unknown, (Assigned, in the future), 
     channels => E-mail, Voice, Text
 
 ## Recipients
     Recipients show who is going to get a message
     belongs_to notification
     belongs_to person
-    has_many conversations
+    has_many messages
     Status => Acknowledged, Unacknowledged
     Response_channel => Manual, E-mail, Voice, Text
     Response_time => Datetime
 
-## Conversation
-    Conversation is to track several messages back and forth on the same channel
-    has_many messages
-    belongs_to recipient
-    channel
-
+## Conversation This will no longer be supported, as it isn't possible to know to which message they're responding.
+    
 ## Messages
-    belongs_to conversation
+    belongs_to recipient
     direction => inbound, outbound
-    status => Pending, Sent, Responded, Failure
+    status => Pending, Sent, Failure
     sent_time => datetime
     subject => string
     body => text
-    (sid) what twilio uses to id message, or hash if it's an email
+    channel => Text, E-Mail, Voice, Manual
+    (sid) what twilio uses to id message, or hash if it's not Twilio
