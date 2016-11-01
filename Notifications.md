@@ -3,7 +3,7 @@ Notifications are an attempt to notify volunteers regarding some event.
 ## Notifications
     have_many recipients
     belongs_to event ( In later versions, belongs to task or nothing )
-    status => Pending, Active, Cancelled, Complete, Expired
+    status => Scheduled, Active, In-Progress, Cancelled, Complete, Expired
     time_to_live => Hours, How long to keep trying to notify non-responders
     interval => Minutes, how frequently to send duplicate messages
     iterations_to_escalation => integer, how many texts before voice calls
