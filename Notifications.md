@@ -3,7 +3,7 @@ Notifications are an attempt to notify volunteers regarding some event.
 ## Notifications
     have_many recipients
     belongs_to event ( In later versions, belongs to task or nothing )
-    status => Scheduled, Active, In-Progress, Cancelled, Complete, Expired
+    status* => Scheduled, Active, In-Progress, Cancelled, Complete, Expired
     time_to_live => Hours, How long to keep trying to notify non-responders
     interval => Minutes, how frequently to send duplicate messages
     iterations_to_escalation => integer, how many texts before voice calls
@@ -15,6 +15,16 @@ Notifications are an attempt to notify volunteers regarding some event.
     departments and divisions (serialize or join table ?) ( Future iteration )
     groups => Available, Unavailable, Unknown, (Assigned, in the future), 
     channels => E-mail, Voice, Text
+    
+    Valid status transitions: 
+      'New' => 'Scheduled', 'Active',
+      'Scheduled' => 'Active', 'Cancelled',
+      'Active' => 'Cancelled', *'In-Progress'
+      'In-Progress' => 'Cancelled', *'Complete', *'Expired'
+      'Cancelled' => none,
+      'Complete' => none,
+      'Expired' => none
+      * denotes that the state is only by job/task
 
 ## Recipients
     Recipients show who is going to get a message
