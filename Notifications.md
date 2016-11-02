@@ -16,15 +16,15 @@ Notifications are an attempt to notify volunteers regarding some event.
     groups => Available, Unavailable, Unknown, (Assigned, in the future), 
     channels => E-mail, Voice, Text
     
-    Valid status transitions: 
+    *Valid status transitions: 
       'New' => 'Scheduled', 'Active',
       'Scheduled' => 'Active', 'Cancelled',
-      'Active' => 'Cancelled', *'In-Progress'
-      'In-Progress' => 'Cancelled', *'Complete', *'Expired'
+      'Active' => 'Cancelled', 'In-Progress'**
+      'In-Progress' => 'Cancelled', 'Complete'**, 'Expired'**
       'Cancelled' => none,
       'Complete' => none,
       'Expired' => none
-      * denotes that the state is only by job/task
+      ** denotes that the state is only by job/task
 
 ## Recipients
     Recipients show who is going to get a message
