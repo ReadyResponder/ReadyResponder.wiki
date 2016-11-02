@@ -24,7 +24,7 @@ Notifications are an attempt to notify volunteers regarding some event.
       'Cancelled' => none,
       'Complete' => none,
       'Expired' => none
-      ** denotes that the state is only by job/task
+      ** denotes that the state is only set by job/task
 
 ## Recipients
     Recipients show who is going to get a message
