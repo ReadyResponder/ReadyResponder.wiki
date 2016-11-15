@@ -31,8 +31,9 @@ Notifications are an attempt to notify volunteers regarding some event.
     belongs_to notification
     belongs_to person
     has_many messages
-    Status => Acknowledged, Unacknowledged
+    Status => Acknowledged, Unacknowledged, _Cancelled_
     Response_channel => Manual, E-mail, Voice, Text
+    _response_id => the ID of the message that acknowledged this notification for this recipient_
     Response_time => Datetime
 
 ## Conversation This will no longer be supported, as it isn't possible to know to which message they're responding.
