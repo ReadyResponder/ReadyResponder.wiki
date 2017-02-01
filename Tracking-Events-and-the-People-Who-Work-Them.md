@@ -1,4 +1,4 @@
-The key purpose of Ready Responder is to place the right people in the right place at the right time. 
+The key purpose of Ready Responder is to place the right people in the right place at the right time with the right equipment. 
 Scheduling is hard.
 
 ### Events 
@@ -33,6 +33,11 @@ Tasks are what needs to be done during an event. Tasks should specify the skills
 * **skills** This represents the join table to the available skills
 * **event_id** This represents the join table to the Events. This would allow a summary
 
+### Requirements
+
+A Task has one or more requirements. If the Event is opening a shelter, a Task might be staffing a medical intake station. This would have several requirements, based on local policy. One would be to have an EMT there. Another could be to have a police officer. So that means there would be two people at the station. If there were a police officer who was also an EMT, that would not satisfy both requirements. 
+Additionally, you might want to have a ham radio operator there, so you could get in touch with the Emergency Operations Center (EOC) without having to tie up your main radio frequency. This is a floating requirement, because either person could already have this skill, in which case there would still only be two people at the desk. If neither the EMT nor the police officer had their license, then you would need a third person to meet this requirement. Finally there are optional requirements. These are nice-to-haves. You may want someone fluent in Spanish, if your community had a Spanish population. If anyone had this skill, the requirement is met. If no one does, the task is still Adequately staffed.
+
 ### Assignments
 
 An Assignment records which Person is given which Task. Obviously, the person being given the assignment should have the skills required. A Task may have a long enough duration that is will need multiple people to fulfill the requirements.
@@ -52,15 +57,6 @@ Availability records have the following attributes:
 * **person_id** To link this record to the Person
 * **event_id** This represents the join table to the Events. This may be optional, as someone could be generally unavailable, like medical leave
 * **reason** A string; usually used to explain unavailability, such as 'vacation'
-* **comments** For whatever is needed
-
-### Scheduled
-Many people might be available, but we may only need a few at this time. Therefore, from the people who have Availability records, we create Schedule records. This says that we expect them to be there. We may not know what their Assignment is at this time.
-* **status**  (Scheduled, Cancelled, AWOL)
-* **start_time** Captures both Date and Time
-* **end_time** Captures both Date and Time
-* **person_id** To link this record to the Person
-* **event_id** This represents the join table to the Events.
 * **comments** For whatever is needed
 
 ### Timecards
