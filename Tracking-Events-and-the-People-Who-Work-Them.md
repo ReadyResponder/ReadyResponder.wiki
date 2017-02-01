@@ -40,11 +40,11 @@ Additionally, you might want to have a ham radio operator there, so you could ge
 
 ### Assignments
 
-An Assignment records which Person is given which Task. Obviously, the person being given the assignment should have the skills required. A Task may have a long enough duration that is will need multiple people to fulfill the requirements.
+An Assignment records which Person fulfills which Requirement. Obviously, the person being given the assignment should have the skills required. A Task may have a long enough duration that is will need multiple people to fulfill the requirements. It should be tied to an Event, so there can be a summary of hours at the end of the event. 
 
 * **start_time** Captures both Date and Time
 * **end_time** Captures both Date and Time
-* **task_id** This represents the join table to the Tasks.
+* **requirement_id** This represents the join table to the Requirements.
 * **person_id** To link this record to the Person
 
 ### Availability
@@ -55,12 +55,11 @@ Availability records have the following attributes:
 * **start_time** Captures both Date and Time
 * **end_time** Captures both Date and Time
 * **person_id** To link this record to the Person
-* **event_id** This represents the join table to the Events. This may be optional, as someone could be generally unavailable, like medical leave
-* **reason** A string; usually used to explain unavailability, such as 'vacation'
+* **description** A string; usually used to explain unavailability, such as 'vacation'
 * **comments** For whatever is needed
 
 ### Timecards
-When people actually work, this creates a timecard record. This is a record of time actually worked. It does not need to be linked to an Assignment or Availability. It should be tied to an Event, so there can be a summary of Hours at the end of the event. It should not be tied to a task, as it is not a one-to-one relation. People might only be available for a portion of a Task, or a Task might be so short that someone could complete two tasks during one period of a Timecard. When an event ends, it will change the UI so that new timecards cannot be created. When an event is locked, a timecard can only be edited or added by a manager. This may be tracked by the authorization code, or could be handled by a "editability" attribute.
+When people actually work, this creates a timecard record. This is a record of time actually worked. It does not need to be linked to an Assignment or Availability. It should not be tied to a task, as it is not a one-to-one relation. People might only be available for a portion of a Task, or a Task might be so short that someone could complete two tasks during one period of a Timecard. When an event ends, it will change the UI so that new timecards cannot be created. When an event is locked, a timecard can only be edited or added by a manager. This may be tracked by the authorization code, or could be handled by a "editability" attribute.
 Timecards have the following attributes:
 
 * **person_id** To link this record to the Person
